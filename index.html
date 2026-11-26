@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dictée</title>
+<meta name="description" content="Dictée vocale simple : parlez, le texte s'écrit. Français, anglais et langues régionales.">
+<meta name="theme-color" content="#f4f3ef" id="themeColor">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Dictée">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>
+  // Applique le thème avant l'affichage pour éviter un flash blanc
+  try { var th = JSON.parse(localStorage.getItem('dv:theme')); if (th === 'light' || th === 'dark') document.documentElement.dataset.theme = th; } catch (e) {}
+</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2.5" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-notes" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+    <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></symbol>
+    <symbol id="i-translate" viewBox="0 0 24 24"><path d="M4 5h9M8.5 3v2M6 5c.8 3.2 3 5.8 6 7M11 5c-.8 3.6-3.4 6.6-7 8"/><path d="m12 21 4.5-10L21 21M13.5 18h6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7.5 10.5 12 15l4.5-4.5M4 20h16"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M5.5 7l1 12a2 2 0 0 0 2 2h7a2 2 0 0 0 2-2l1-12M9 7V4.5A1.5 1.5 0 0 1 10.5 3h3A1.5 1.5 0 0 1 15 4.5V7"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M14 6.5l5.5 5.5-5.5 5.5"/></symbol>
+    <symbol id="i-install" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M12 7.5v7M9 11.5l3 3 3-3"/></symbol>
+  </defs>
+</svg>
+
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <div class="brand-text">
+        <strong data-i18n="appName">Dictée</strong>
+        <span id="noteTitle" class="note-title"></span>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="btnNotes" data-i18n-title="notes" title="Mes notes"><svg><use href="#i-notes"/></svg></button>
+      <button class="icon-btn" id="btnTheme" data-i18n-title="theme" title="Thème"><svg class="ic-moon"><use href="#i-moon"/></svg><svg class="ic-sun"><use href="#i-sun"/></svg></button>
+      <button class="icon-btn" id="btnSettings" data-i18n-title="settings" title="Réglages"><svg><use href="#i-gear"/></svg></button>
+    </div>
+  </header>
+
+  <div class="langbar">
+    <div class="quick" role="group" aria-label="Langue">
+      <button class="chip" data-quick="fr">FR</button>
+      <button class="chip" data-quick="en">EN</button>
+    </div>
+    <label class="select-pill">
+      <span class="sr" data-i18n="dictationLang">Langue de dictée</span>
+      <select id="langSelect"></select>
+    </label>
+  </div>
+
+  <div id="banner" class="banner" hidden></div>
+
+  <main class="paper">
+    <textarea id="editor" spellcheck="true" autocapitalize="sentences" data-i18n-ph="placeholder" placeholder="Touchez le micro et parlez. Vous pouvez aussi écrire ou corriger directement ici."></textarea>
+    <div id="interim" class="interim" aria-live="polite"></div>
+  </main>
+
+  <nav class="tools" aria-label="Actions">
+    <button class="tool" id="btnSpeak"><svg><use href="#i-speaker"/></svg><span data-i18n="listen">Écouter</span></button>
+    <button class="tool" id="btnTranslate"><svg><use href="#i-translate"/></svg><span data-i18n="translate">Traduire</span></button>
+    <button class="tool" id="btnCopy"><svg><use href="#i-copy"/></svg><span data-i18n="copy">Copier</span></button>
+    <button class="tool" id="btnShare"><svg><use href="#i-share"/></svg><span data-i18n="share">Partager</span></button>
+    <button class="tool" id="btnExport"><svg><use href="#i-download"/></svg><span data-i18n="export">Exporter</span></button>
+    <button class="tool" id="btnUndo"><svg><use href="#i-undo"/></svg><span data-i18n="undo">Annuler</span></button>
+    <button class="tool danger" id="btnClear"><svg><use href="#i-trash"/></svg><span data-i18n="clear">Effacer</span></button>
+  </nav>
+
+  <footer class="dock">
+    <div class="stat" id="timer">0:00</div>
+    <div class="mic-wrap">
+      <button id="mic" class="mic" data-i18n-title="micStart" title="Démarrer la dictée">
+        <span class="ring"></span><span class="ring r2"></span>
+        <svg class="ic-mic"><use href="#i-mic"/></svg>
+        <svg class="ic-stop"><use href="#i-stop"/></svg>
+      </button>
+      <div id="status" class="status" data-i18n="tapToSpeak">Touchez pour dicter</div>
+    </div>
+    <div class="stat right" id="count">0 mot</div>
+  </footer>
+</div>
+
+<!-- Traduction -->
+<dialog id="dlgTranslate" class="sheet">
+  <div class="sheet-head">
+    <h2 data-i18n="translation">Traduction</h2>
+    <button class="icon-btn" data-close data-i18n-title="close" title="Fermer"><svg><use href="#i-close"/></svg></button>
+  </div>
+  <div class="tr-langs">
+    <span class="tr-from" id="trFrom">Français</span>
+    <svg class="tr-arrow"><use href="#i-arrow"/></svg>
+    <label class="select-pill"><span class="sr" data-i18n="targetLang">Langue cible</span><select id="trTo"></select></label>
+  </div>
+  <div class="tr-out" id="trOut" tabindex="0"></div>
+  <p class="hint" id="trNote"></p>
+  <div class="sheet-actions">
+    <button class="btn" id="trSpeak"><svg><use href="#i-speaker"/></svg><span data-i18n="listen">Écouter</span></button>
+    <button class="btn" id="trCopy"><svg><use href="#i-copy"/></svg><span data-i18n="copy">Copier</span></button>
+    <button class="btn primary" id="trReplace" data-i18n="replaceText">Remplacer mon texte</button>
+  </div>
+</dialog>
+
+<!-- Notes -->
+<dialog id="dlgNotes" class="sheet">
+  <div class="sheet-head">
+    <h2 data-i18n="myNotes">Mes notes</h2>
+    <button class="icon-btn" data-close data-i18n-title="close" title="Fermer"><svg><use href="#i-close"/></svg></button>
+  </div>
+  <div class="search">
+    <svg><use href="#i-search"/></svg>
+    <input id="noteSearch" type="search" data-i18n-ph="searchNotes" placeholder="Rechercher dans mes notes">
+  </div>
+  <button class="btn primary wide" id="btnNewNote"><svg><use href="#i-plus"/></svg><span data-i18n="newNote">Nouvelle note</span></button>
+  <ul id="noteList" class="note-list"></ul>
+</dialog>
+
+<!-- Réglages -->
+<dialog id="dlgSettings" class="sheet">
+  <div class="sheet-head">
+    <h2 data-i18n="settings">Réglages</h2>
+    <button class="icon-btn" data-close data-i18n-title="close" title="Fermer"><svg><use href="#i-close"/></svg></button>
+  </div>
+
+  <div class="install-card" id="installCard" hidden>
+    <svg><use href="#i-install"/></svg>
+    <div>
+      <strong data-i18n="installTitle">Installer l'application</strong>
+      <p id="installText" data-i18n="installText">Ouvrez Dictée comme une vraie appli, sans passer par le navigateur.</p>
+    </div>
+    <button class="btn primary" id="btnInstall" data-i18n="install">Installer</button>
+  </div>
+
+  <section class="set">
+    <h3 data-i18n="appearance">Apparence</h3>
+    <div class="row"><span data-i18n="theme">Thème</span>
+      <div class="seg" id="segTheme">
+        <button data-v="auto" data-i18n="auto">Auto</button>
+        <button data-v="light" data-i18n="light">Clair</button>
+        <button data-v="dark" data-i18n="dark">Sombre</button>
+      </div>
+    </div>
+    <div class="row"><span data-i18n="uiLang">Langue de l'interface</span>
+      <div class="seg" id="segUi">
+        <button data-v="fr">Français</button>
+        <button data-v="en">English</button>
+      </div>
+    </div>
+    <div class="row"><span data-i18n="textSize">Taille du texte</span>
+      <div class="seg" id="segSize">
+        <button data-v="-1" aria-label="A-">A−</button>
+        <button data-v="+1" aria-label="A+">A+</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="set">
+    <h3 data-i18n="dictation">Dictée</h3>
+    <label class="row switch"><span><b data-i18n="voiceCmds">Commandes vocales</b><small data-i18n="voiceCmdsHelp">Dites « virgule », « point », « à la ligne », « point d'interrogation »… ou « comma », « new line » en anglais.</small></span><input type="checkbox" id="optCmds"></label>
+    <label class="row switch"><span><b data-i18n="autoCaps">Majuscules automatiques</b><small data-i18n="autoCapsHelp">Met une majuscule au début de chaque phrase.</small></span><input type="checkbox" id="optCaps"></label>
+    <label class="row switch"><span><b data-i18n="keepAwake">Garder l'écran allumé</b><small data-i18n="keepAwakeHelp">Pendant la dictée, l'écran ne se met pas en veille.</small></span><input type="checkbox" id="optWake"></label>
+  </section>
+
+  <section class="set">
+    <h3 data-i18n="reading">Lecture à voix haute</h3>
+    <div class="row col"><span data-i18n="voice">Voix</span>
+      <label class="select-pill full"><span class="sr" data-i18n="voice">Voix</span><select id="voiceSelect"></select></label>
+    </div>
+    <div class="row col"><span><span data-i18n="speed">Vitesse</span> <output id="rateOut">1.0×</output></span>
+      <input type="range" id="rate" min="0.6" max="1.6" step="0.1" value="1">
+    </div>
+  </section>
+
+  <section class="set">
+    <h3 data-i18n="help">Aide</h3>
+    <ul class="help">
+      <li data-i18n="help1">Raccourci clavier : Ctrl + Entrée pour démarrer ou arrêter la dictée.</li>
+      <li data-i18n="help2">Vos notes sont enregistrées automatiquement sur cet appareil uniquement.</li>
+      <li data-i18n="help3">La reconnaissance vocale passe par le service de votre navigateur (Google pour Chrome, Apple pour Safari) et demande une connexion Internet.</li>
+      <li data-i18n="help4">Fonctionne dans Chrome, Edge et Safari. Firefox ne propose pas la dictée.</li>
+    </ul>
+  </section>
+</dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden><span></span><button></button></div>
+
+<script src="app.js"></script>
+</body>
+</html>
